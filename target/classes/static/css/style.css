@@ -1,0 +1,210 @@
+/* ===== Global Style ===== */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #eef1f5;
+    margin: 0;
+    padding: 0;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ===== Modern Auth Wrapper ===== */
+.auth-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #6dd5fa, #2980b9);
+}
+
+/* ===== Modern Auth Forms ===== */
+.form-container {
+    width: 380px;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(18px);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    color: #fff;
+    animation: fadeSlide 0.7s ease;
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* ===== Modern Input with Icons ===== */
+.modern-input {
+    position: relative;
+}
+
+.modern-input input {
+    padding-left: 42px;
+    border-radius: 12px;
+    border: none;
+    height: 50px;
+    font-size: 1rem;
+}
+
+.modern-input input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.3);
+}
+
+.modern-input i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #444;
+    font-size: 18px;
+}
+
+/* ===== Modern Buttons ===== */
+.btn-modern {
+    margin-top: 10px;
+    height: 50px;
+    border-radius: 12px;
+    background: #27ae60;
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: 0.3s ease;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(39,174,96,0.4);
+}
+
+/* ===== Register/Login Links ===== */
+.auth-link {
+    text-align: center;
+    margin-top: 14px;
+    color: #eaf2f8;
+    font-size: 0.95rem;
+}
+
+/* ===== Store Cards ===== */
+.item-card {
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.35s ease;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    cursor: pointer;
+}
+
+.item-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+}
+
+.item-img {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #2d3436;
+}
+
+.card-text {
+    font-size: 1.1rem;
+    color: #27ae60;
+    font-weight: 600;
+}
+
+/* ===== Cart Panel ===== */
+#cart {
+    position: fixed;
+    top: 25px;
+    right: -350px;
+    width: 320px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(15px);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    padding: 18px;
+    z-index: 1000;
+    transition: 0.4s ease;
+}
+
+#cart.open {
+    right: 25px;
+}
+
+#cart h4 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+#cart ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#cart ul li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+#cart ul li button {
+    background: #e63946;
+    border: none;
+    color: #fff;
+    padding: 5px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#cart ul li button:hover {
+    background: #c9182b;
+}
+
+#total {
+    font-weight: 700;
+    text-align: right;
+    margin-top: 12px;
+    font-size: 1.1rem;
+}
+
+/* ===== Toast Notification ===== */
+.toast-msg {
+    animation: fadeSlide 0.4s ease;
+}
+
+@media (max-width: 768px) {
+    #cart {
+        width: 90%;
+    }
+    .item-img {
+        height: 180px;
+    }
+}

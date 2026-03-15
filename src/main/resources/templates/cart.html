@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <h2>Your Cart</h2>
+
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${cart}">
+                <td th:text="${p.name}"></td>
+                <td th:text="${p.price} + ' PHP'"></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <th>Total</th>
+                <th th:text="${total} + ' PHP'"></th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <form th:action="@{/checkout}" method="post">
+        <button class="btn btn-success">Checkout</button>
+    </form>
+
+    <a class="btn btn-primary mt-3" th:href="@{/store}">Back to Store</a>
+</div>
+</body>
+</html>
